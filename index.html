@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EquipRent | Equipment Rental Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" data-page="home">Equip<span>Rent</span></a>
+    <nav id="mainNav">
+      <a href="#home" data-page="home">Home</a>
+      <a href="#equipment" data-page="equipment">Equipment</a>
+      <a href="#booking" data-page="booking">Book</a>
+      <a href="#dashboard" data-page="dashboard">Dashboard</a>
+    </nav>
+    <div id="authArea"></div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">EQUIPMENT RENTAL MANAGEMENT</p>
+          <h1>Rent the right equipment. <span>Manage everything.</span></h1>
+          <p class="hero-text">
+            A centralized platform for equipment inventory, rental requests,
+            customers and booking status.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#equipment" data-page="equipment">Browse Equipment</a>
+            <a class="btn secondary" href="#booking" data-page="booking">Request Equipment</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-head">
+            <span>Live overview</span><span class="dot"></span>
+          </div>
+          <div class="mini-stats">
+            <div><strong id="heroAvailable">0</strong><span>Available</span></div>
+            <div><strong id="heroRented">0</strong><span>Rented</span></div>
+            <div><strong id="heroPending">0</strong><span>Pending</span></div>
+          </div>
+          <p>Track equipment and requests from one dashboard.</p>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHY USE IT?</p>
+          <h2>Everything in one place</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card"><div class="icon">📦</div><h3>Inventory</h3><p>Maintain equipment records, prices, conditions and availability.</p></article>
+        <article class="feature-card"><div class="icon">👥</div><h3>Role-based access</h3><p>Customers and administrators see the tools relevant to their role.</p></article>
+        <article class="feature-card"><div class="icon">📋</div><h3>Booking workflow</h3><p>Submit, approve, reject and complete rental requests.</p></article>
+        <article class="feature-card"><div class="icon">📊</div><h3>Reports</h3><p>See inventory and booking activity through a simple dashboard.</p></article>
+      </div>
+    </section>
+
+    <section id="equipment" class="page">
+      <div class="section-heading">
+        <div><p class="eyebrow">INVENTORY</p><h2>Equipment</h2><p>Search and filter the available inventory.</p></div>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search equipment...">
+        <select id="categoryFilter"><option value="all">All categories</option></select>
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option>Available</option>
+          <option>Rented</option>
+          <option>Maintenance</option>
+        </select>
+      </div>
+      <div id="equipmentGrid" class="equipment-grid"></div>
+    </section>
+
+    <section id="booking" class="page">
+      <div class="section-heading">
+        <div><p class="eyebrow">RENTAL REQUEST</p><h2>Book equipment</h2><p>Submit a request for an available item.</p></div>
+      </div>
+      <form id="bookingForm" class="form-card">
+        <div class="form-grid">
+          <label>Equipment
+            <select id="bookingEquipment" required></select>
+          </label>
+          <label>Quantity
+            <input id="bookingQuantity" type="number" min="1" value="1" required>
+          </label>
+          <label>Start date
+            <input id="startDate" type="date" required>
+          </label>
+          <label>End date
+            <input id="endDate" type="date" required>
+          </label>
+        </div>
+        <label>Purpose
+          <textarea id="bookingPurpose" rows="4" placeholder="Why do you need this equipment?" required></textarea>
+        </label>
+        <button class="btn primary" type="submit">Submit rental request</button>
+        <p id="bookingMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="page">
+      <div id="customerDashboard" class="dashboard-view">
+        <div class="section-heading"><div><p class="eyebrow">CUSTOMER</p><h2>My dashboard</h2><p>Track your rental requests.</p></div></div>
+        <div class="stat-grid" id="customerStats"></div>
+        <div class="table-card">
+          <h3>My bookings</h3>
+          <div class="table-wrap">
+            <table><thead><tr><th>ID</th><th>Equipment</th><th>Dates</th><th>Qty</th><th>Status</th></tr></thead>
+            <tbody id="myBookingsBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminDashboard" class="dashboard-view hidden">
+        <div class="section-heading"><div><p class="eyebrow">ADMIN</p><h2>Management dashboard</h2><p>Manage equipment and rental requests.</p></div></div>
+        <div class="stat-grid" id="adminStats"></div>
+
+        <div class="two-column">
+          <div class="table-card">
+            <div class="card-title-row"><h3>Equipment management</h3><button class="btn small primary" id="addEquipmentBtn">+ Add equipment</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Name</th><th>Category</th><th>Price/day</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adminEquipmentBody"></tbody></table>
+            </div>
+          </div>
+          <div class="table-card">
+            <h3>Rental requests</h3>
+            <div class="table-wrap">
+              <table><thead><tr><th>ID</th><th>User</th><th>Equipment</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adminBookingsBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="loginPrompt" class="empty-state hidden">
+        <h2>Login required</h2>
+        <p>Log in as a customer or administrator to view the dashboard.</p>
+        <button class="btn primary" id="loginPromptBtn">Login</button>
+      </div>
+    </section>
+
+    <section id="login" class="page">
+      <div class="auth-card">
+        <p class="eyebrow">WELCOME BACK</p><h2>Login</h2>
+        <form id="loginForm">
+          <label>Email<input id="loginEmail" type="email" required></label>
+          <label>Password<input id="loginPassword" type="password" required></label>
+          <label>Role
+            <select id="loginRole"><option value="customer">Customer</option><option value="admin">Administrator</option></select>
+          </label>
+          <button class="btn primary" type="submit">Login</button>
+          <p id="loginMessage" class="message"></p>
+        </form>
+        <div class="demo-box"><strong>Demo admin:</strong> admin@equiprent.com / admin123<br><strong>Demo customer:</strong> user@example.com / user123</div>
+      </div>
+    </section>
+
+    <section id="register" class="page">
+      <div class="auth-card">
+        <p class="eyebrow">NEW ACCOUNT</p><h2>Create account</h2>
+        <form id="registerForm">
+          <label>Full name<input id="registerName" type="text" required></label>
+          <label>Email<input id="registerEmail" type="email" required></label>
+          <label>Password<input id="registerPassword" type="password" minlength="6" required></label>
+          <button class="btn primary" type="submit">Create account</button>
+          <p id="registerMessage" class="message"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>EquipRent</strong> — Equipment Rental Management System</p>
+    <p>Frontend demo built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

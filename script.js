@@ -400,7 +400,7 @@ function initTheme() {
       const next = current === "dark" ? "default" : "dark";
       updateThemeUI(next);
       safeSave(STORAGE.theme, next);
-      showToast(next === "dark" ? "🌙 Dark mode activated." : "☀️ Light mode activated.", "info");
+      // showToast(next === "dark" ? "🌙 Dark mode activated." : "☀️ Light mode activated.", "info");
     };
   }
 }
